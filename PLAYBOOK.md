@@ -176,10 +176,12 @@ improve in phase 4. Which row of the scorecard is which category is the user int
 
 ## 4. Improve your part
 
-Each of you takes one part, and improves it: you write its tests, open its seams, refactor it and fix its bugs. That
-way everyone writes both tests and code, and you do not change the same file at the same time. In a group of two,
-share the third part, or do it together; in a group of four, two of you share one part, for example `scoring`, with
-a branch each for different categories. Who did what shows in the history, and you say it in `REPORT.md`.
+Each of you takes one part, and improves it: you write its tests, open its seams, refactor it and fix its bugs. That way
+everyone writes both tests and code, and you do not change the same file at the same time. The characterisation tests
+stay as the safety net; for `scoring` and `game`, the tests you write here are unit tests, without the user interface.
+In a group of two, share the third part, or do it together; in a group of four, two of you share one part, for example
+`scoring`, with a branch each for different categories. Who did what shows in the history, and you say it in
+`REPORT.md`.
 
 Talk to each other when a boundary has to change: it is the others' code that calls yours.
 
