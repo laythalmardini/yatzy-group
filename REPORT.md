@@ -8,17 +8,15 @@ each phase asks you to note down.
 
 | Member | Part |
 |---|---|
-| *name* | *scoring, game or app* |
-| *name* | |
-| *name* | |
+| Layth Al Mardini | scoring, plus hint binding and UI wiring in app |
+| Rabie | game, plus layout/bindings support in app |
 
 ## What we found
 
-<!--
-Phase 1. The code as you got it: the four layers (scoring, dice, state, user interface) and where in the code each
-one is, the smells you found (by name, with the line), what makes the code hard to test, and
-the bugs you found by playing and by reading.
--->
+- Layers: scoring, dice, state, and Textual UI are all inside YatzyApp in src/yatzy/app.py; action_score and show mix state changes with rendering.
+- Smells: God/mixed-layer class (YatzyApp), long methods with # noqa: C901 (calc, action_score, show), magic numbers (63, 50, 3, 15), dead code (old_bonus).
+- Testability barriers: direct random.randint calls, no standalone Game class, no constructor seam for starting from a partial scorecard.
+- Bugs: upper bonus checks > 63 instead of >= 63; One pair returns first pair instead of highest; Two pairs double-counts four of a kind; Full house accepts five of a kind; end-game upper sum indexes self.sc[x] directly.
 
 ## How we worked
 
